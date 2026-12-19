@@ -1,5 +1,49 @@
 # Laravel Cookie Consent
 
+This is a fork of [Whitecube's Laravel Cookie Consent](https://github.com/whitecube/laravel-cookie-consent), maintained by [jszd2022](https://github.com/jszd2022). The original `Whitecube\LaravelCookieConsent` namespace is retained for compatibility.
+
+## Why this fork?
+
+This fork was published to continue maintaining the package after the [upstream repository](https://github.com/whitecube/laravel-cookie-consent) had seen no activity for approximately six months, and my proposed changes had not received a response at the time.
+
+## Differences from upstream
+
+Compared with the upstream version this fork is based on, it includes:
+
+- Hungarian and Romanian cookie consent translations.
+- Translated consent action labels, with category translations resolved when used so the active application locale is respected.
+- Closure evaluation for cookie attributes and consent callbacks, with Laravel dependency injection for category group callbacks.
+- A working, Vite-based asset build.
+- More precise cookie API PHPDoc and type hints for improved IDE and static-analysis support.
+
+For example, `setAttributes()` can define multiple attributes with closures. These values are evaluated when accessed, so translations use the active application locale:
+
+```php
+use Whitecube\LaravelCookieConsent\Consent;
+use Whitecube\LaravelCookieConsent\Facades\Cookies;
+
+$category = Cookies::category('my-category');
+$category->setAttributes([
+    'title' => fn () => __('cookieConsent::cookies.categories.my-category.title'),
+    'description' => fn () => __('cookieConsent::cookies.categories.my-category.description'),
+]);
+
+Cookies::optional()
+    ->name('darkmode_enabled')
+    ->duration(120)
+    ->accepted(fn (Consent $consent, DarkmodeSettings $settings) =>
+        $consent->cookie(value: $settings->defaultValue())
+    );
+```
+
+Consent callback dependencies such as `DarkmodeSettings` are resolved through Laravel's service container.
+
+## Related project
+
+For cookie consent without Laravel, see [Vanilla Cookie Consent](https://github.com/jszd2022/vanilla-cookie-consent), a related standalone project.
+
+## Original README
+
 > ✅ 100% GDPR compliant  
 > ✅ Fully customizable  
 > ✅ Works with and without JS
@@ -25,7 +69,7 @@ Nevertheless, this package provides all the tools you'll need to cover a proper 
 
 We've built this package with flexibility in our mind: you'll be able to customize content, behavior and styling as you wish. Here is what it looks like out of the box:
 
-![Laravel Cookie Consent in action](https://raw.githubusercontent.com/whitecube/laravel-cookie-consent/main/laravel-cookie-consent.gif)
+![Laravel Cookie Consent in action](https://raw.githubusercontent.com/jszd2022/laravel-cookie-consent/main/laravel-cookie-consent.gif)
 
 ## Table of contents
 
@@ -51,7 +95,7 @@ We've built this package with flexibility in our mind: you'll be able to customi
 ## Installation
 
 ```bash
-composer require whitecube/laravel-cookie-consent
+composer require jszd2022/laravel-cookie-consent
 ```
 
 This package will auto-register its service provider.
@@ -506,17 +550,12 @@ We have a few ideas to further improve this package in the future. If you wish t
 - Add a `reset` callback on the Cookies definition instances in order to handle consent withdrawal ;
 - Add blade conditions for easier consent and feature availability checking.
 
-## 🔥 Sponsorships 
-
-If you are reliant on this package in your production applications, consider [sponsoring us](https://github.com/sponsors/whitecube)! It is the best way to help us keep doing what we love to do: making great open source software.
-
 ## Contributing
 
 Feel free to suggest changes, ask for new features or fix bugs yourself. We're sure there are still a lot of improvements that could be made, and we would be very happy to merge useful pull requests. Thanks!
 
-## Made with ❤️ for open source
+## Maintainer
 
-At [Whitecube](https://www.whitecube.be) we use a lot of open source software as part of our daily work.
-So when we have an opportunity to give something back, we're super excited!
+This fork is maintained by [jszd2022](https://github.com/jszd2022). Please use [this repository's issue tracker](https://github.com/jszd2022/laravel-cookie-consent/issues) for bug reports and feature requests.
 
-We hope you will enjoy this small contribution from us and would love to [hear from you](mailto:hello@whitecube.be) if you find it useful in your projects. Follow us on [Twitter](https://twitter.com/whitecube_be) for more updates!
+The original project was created by [Whitecube](https://github.com/whitecube/laravel-cookie-consent); see the [MIT license](LICENSE) for copyright and license details.

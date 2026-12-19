@@ -15,6 +15,7 @@ it('can register consent cookie', function () {
     $category = new EssentialCookiesCategory('foo');
 
     expect($category->consent())->toBe($category);
+    /** @var Cookie $cookie */
     expect($cookie = ($category->getCookies()[0] ?? null))->toBeInstanceOf(Cookie::class);
     expect($cookie->name)->toBe('foo_consent');
     expect($cookie->duration)->toBe(365 * 24 * 60);
@@ -31,6 +32,7 @@ it('can register session cookie', function () {
     $category = new EssentialCookiesCategory('foo');
 
     expect($category->session())->toBe($category);
+    /** @var Cookie $cookie */
     expect($cookie = ($category->getCookies()[0] ?? null))->toBeInstanceOf(Cookie::class);
     expect($cookie->name)->toBe('foo_session');
     expect($cookie->duration)->toBe(120);
@@ -46,6 +48,7 @@ it('can register csrf cookie', function () {
     $category = new EssentialCookiesCategory('foo');
 
     expect($category->csrf())->toBe($category);
+    /** @var Cookie $cookie */
     expect($cookie = ($category->getCookies()[0] ?? null))->toBeInstanceOf(Cookie::class);
     expect($cookie->name)->toBe('XSRF-TOKEN');
     expect($cookie->duration)->toBe(120);

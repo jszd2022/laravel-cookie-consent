@@ -6,8 +6,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie as CookieFacade;
 use Symfony\Component\HttpFoundation\Cookie as CookieComponent;
 
+/**
+ * @mixin CookiesRegistrar
+ */
 class CookiesManager
 {
+    use Concerns\HasTranslations;
+
     /**
      * The cookies registrar.
      */
@@ -240,6 +245,14 @@ class CookiesManager
             default => null,
         };
 
+        $actionLabel = match ($action) {
+            'accept.all' => $this->translate('all'),
+            'accept.essentials' => $this->translate('essentials'),
+            'accept.configuration' => $this->translate('customize'),
+            'reset' => $this->translate('manage'),
+            default => $action,
+        };
+
         if(! $url) {
             throw new \InvalidArgumentException('Cookie consent action "' . $action . '" does not exist. Try one of these: "accept.all", "accept.essentials", "accept.configuration", "reset".');
         }
@@ -261,7 +274,7 @@ class CookiesManager
 
         return view('cookie-consent::button', [
             'url' => $url,
-            'label' => $label ?? $action, // TODO: use lang file
+            'label' => $label ?? $actionLabel,
             'attributes' => $attributes,
             'basename' => $basename,
         ])->render();

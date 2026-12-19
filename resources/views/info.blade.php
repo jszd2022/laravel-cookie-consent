@@ -1,3 +1,4 @@
+@php /** @var \Whitecube\LaravelCookieConsent\CookiesRegistrar $cookies */@endphp
 @foreach($cookies->getCategories() as $category)
 <h3>{{ $category->title }}</h3>
 <table>

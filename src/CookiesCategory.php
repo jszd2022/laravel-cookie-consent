@@ -4,6 +4,11 @@ namespace Whitecube\LaravelCookieConsent;
 
 use Closure;
 
+/**
+ * @mixin Cookie
+ * @property string $title
+ * @property string $description
+ */
 class CookiesCategory
 {
     use Concerns\HasAttributes;
@@ -21,8 +26,8 @@ class CookiesCategory
     public function __construct(string $key)
     {
         $this->key = $key;
-        $this->setAttribute('title', $this->translate('categories.' . $key . '.title', ucfirst($key)));
-        $this->setAttribute('description', $this->translate('categories.' . $key . '.description'));
+        $this->setAttribute('title', fn() => $this->translate('categories.' . $key . '.title', ucfirst($key)));
+        $this->setAttribute('description', fn() => $this->translate('categories.' . $key . '.description'));
     }
 
     /**
@@ -40,7 +45,7 @@ class CookiesCategory
     {
         $group = new CookiesGroup();
 
-        $callback($group);
+        $this->evaluate($callback, ['group' => $group]);
 
         return $this->register($group);
     }

@@ -2,6 +2,10 @@
 
 namespace Whitecube\LaravelCookieConsent;
 
+/**
+ * @method Cookie description(\Closure|string $value)
+ * @property string|null $description
+ */
 class Cookie
 {
     use Concerns\HasAttributes;
