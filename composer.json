@@ -1,23 +1,24 @@
 {
-    "name": "whitecube/laravel-cookie-consent",
+    "name": "jszd2022/laravel-cookie-consent",
     "description": "Register, configure and ask for cookies consent in a EU-compliant way.",
     "keywords": [
-        "whitecube",
         "laravel",
         "cookies",
         "gdpr",
         "eu",
         "compliant"
     ],
+    "homepage": "https://github.com/jszd2022/laravel-cookie-consent",
     "license": "MIT",
+    "support": {
+        "issues": "https://github.com/jszd2022/laravel-cookie-consent/issues",
+        "source": "https://github.com/jszd2022/laravel-cookie-consent"
+    },
     "authors": [
         {
-            "name": "Whitecube",
-            "email": "hello@whitecube.be"
-        },
-        {
-            "name": "Toon Van den Bos",
-            "email": "toon@whitecube.be"
+            "name": "János-Széll Dávid",
+            "email": "99481700+jszd2022@users.noreply.github.com",
+            "role": "Developer"
         }
     ],
     "require": {
