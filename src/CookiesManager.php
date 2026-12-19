@@ -305,7 +305,7 @@ class CookiesManager
             'accept.all' => $this->translate('all'),
             'accept.essentials' => $this->translate('essentials'),
             'accept.configuration' => $this->translate('customize'),
-            'reset' => $this->translate('manage'),
+            'reset', 'manage' => $this->translate('manage'),
             default => $action,
         };
 
