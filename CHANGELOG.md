@@ -1,3 +1,8 @@
+## What's Changed in 1.1.2
+* lazily translate default cookie descriptions by @jszd2022
+
+**Full Changelog**: https://github.com/jszd2022/laravel-cookie-consent/compare/v1.1.1...v1.1.2
+
 ## What's Changed in 1.1.1
 * lazily translate default cookie descriptions by @jszd2022
 
