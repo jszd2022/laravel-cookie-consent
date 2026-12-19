@@ -6,7 +6,7 @@
     <button type="button" class="cookiesManage__backdrop" data-manage-close aria-label="@lang('cookieConsent::cookies.cancel')"></button>
     <section class="cookiesManage__dialog" role="dialog" aria-modal="true" aria-labelledby="cookies-policy-manage-title" tabindex="-1">
         <header class="cookiesManage__header">
-            <h2 id="cookies-policy-manage-title">@lang('cookieConsent::cookies.manage')</h2>
+            <h2 id="cookies-policy-manage-title" class="cookies__title">@lang('cookieConsent::cookies.manage')</h2>
             <button type="button" class="cookiesManage__close" data-manage-close aria-label="@lang('cookieConsent::cookies.cancel')">&times;</button>
         </header>
 
@@ -28,7 +28,7 @@
                                 <div>
                                     <h3>{{ $category->title }}</h3>
                                     @if($category->description)
-                                        <p>{{ $category->description }}</p>
+                                    <p class="cookies__info">{{ $category->description }}</p>
                                     @endif
                                 </div>
                                 <label class="cookiesManage__switch" for="cookies-policy-manage-toggle-{{ $loop->index }}">
@@ -40,15 +40,15 @@
                                 </label>
                             </div>
 
-                            <ul class="cookiesManage__definitions">
+                            <ul class="cookiesManage__definitions cookies__definitions">
                                 @foreach($category->getCookies() as $cookie)
-                                    <li class="cookiesManage__cookie">
+                                    <li class="cookiesManage__cookie cookies__cookie">
                                         <div>
-                                            <strong>{{ $cookie->name }}</strong>
-                                            <span>{{ Carbon\Carbon::now()->diffForHumans(Carbon\Carbon::now()->addMinutes($cookie->duration), true) }}</span>
+                                            <strong class="cookies__name">{{ $cookie->name }}</strong>
+                                            <span class="cookies__duration">{{ Carbon\Carbon::now()->diffForHumans(Carbon\Carbon::now()->addMinutes($cookie->duration), true) }}</span>
                                         </div>
                                         @if($cookie->description)
-                                            <p>{{ $cookie->description }}</p>
+                                            <p class="cookies__description">{{ $cookie->description }}</p>
                                         @endif
                                     </li>
                                 @endforeach
@@ -59,8 +59,13 @@
             </div>
 
             <footer class="cookiesManage__actions">
-                <button type="button" class="cookiesManage__cancel" data-manage-close>@lang('cookieConsent::cookies.cancel')</button>
-                <button type="submit" class="cookiesManage__save">@lang('cookieConsent::cookies.save')</button>
+                @if($policy)
+                    <div class="cookies__intro cookiesManage__policy">@lang('cookieConsent::cookies.link', ['url' => $policy])</div>
+                @endif
+                <div class="cookiesManage__buttons">
+                    <button type="button" class="cookiesManage__cancel cookiesBtn__link" data-manage-close>@lang('cookieConsent::cookies.cancel')</button>
+                    <button type="submit" class="cookiesManage__save cookiesBtn__link">@lang('cookieConsent::cookies.save')</button>
+                </div>
             </footer>
         </form>
     </section>

@@ -281,9 +281,14 @@ class CookiesManager
                 || ($categoryCookies && $this->preferences && array_reduce($categoryCookies, fn($consented, $cookie) => $consented && boolval($this->preferences[$cookie->name] ?? false), true));
         }
 
+        if($policy = config('cookieconsent.policy')) {
+            $policy = route($policy);
+        }
+
         return view('cookie-consent::manage', [
             'cookies' => $this->registrar,
             'preferences' => $preferences,
+            'policy' => $policy,
         ])->render();
     }
 

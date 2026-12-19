@@ -2,8 +2,12 @@
 
 use Whitecube\LaravelCookieConsent\Cookie;
 use Whitecube\LaravelCookieConsent\Facades\Cookies;
+use Illuminate\Support\Facades\Route;
 
 it('renders a separate management modal with the saved category choices', function() {
+    Route::get('/cookie-policy', fn () => 'Policy')->name('cookie.policy');
+    config(['cookieconsent.policy' => 'cookie.policy']);
+
     Cookies::optional()->cookie(function (Cookie $cookie) {
         $cookie->name('tracking')->duration(60)->description('Tracks page visits.');
     });
@@ -23,6 +27,9 @@ it('renders a separate management modal with the saved category choices', functi
 
     expect($modal)
         ->toContain('id="cookies-policy-manage"')
+        ->toContain('class="cookies__title"')
+        ->toContain('cookiesBtn__link')
+        ->toContain('href="' . route('cookie.policy') . '"')
         ->toContain('Tracks page visits.')
         ->toContain('id="cookies-policy-manage-toggle-1" role="switch" aria-label="Optional cookies" checked');
 });
