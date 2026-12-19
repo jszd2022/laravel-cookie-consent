@@ -27,6 +27,7 @@ class ScriptController
             'accept.all' => route('cookieconsent.accept.all'),
             'accept.essentials' => route('cookieconsent.accept.essentials'),
             'accept.configuration' => route('cookieconsent.accept.configuration'),
+            'manage' => route('cookieconsent.manage'),
             'reset' => route('cookieconsent.reset'),
         ]);
     }

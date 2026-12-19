@@ -8,6 +8,7 @@ return [
     'all' => 'Acceptă toate',
     'customize' => 'Personalizează',
     'manage' => 'Gestionează cookie-urile',
+    'cancel' => 'Anulează',
     'details' => [
         'more' => 'Mai multe detalii',
         'less' => 'Mai puține detalii',

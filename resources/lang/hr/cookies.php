@@ -8,6 +8,7 @@ return [
     'all' => 'Prihvati sve',
     'customize' => 'Prilagodi',
     'manage' => 'Upravljanje kolačićima',
+    'cancel' => 'Odustani',
     'details' => [
         'more' => 'Više detalja',
         'less' => 'Manje detalja',

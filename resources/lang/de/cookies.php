@@ -8,6 +8,7 @@ return [
     'all' => 'Alles akzeptieren',
     'customize' => 'Anpassen',
     'manage' => 'Cookies anpassen',
+    'cancel' => 'Abbrechen',
     'details' => [
         'more' => 'Mehr Details',
         'less' => 'Weniger Details',
