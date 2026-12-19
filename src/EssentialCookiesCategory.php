@@ -14,7 +14,7 @@ class EssentialCookiesCategory extends CookiesCategory
         return $this->cookie(function(Cookie $cookie) {
             $cookie->name(Config::get('cookieconsent.cookie.name'))
                 ->duration(Config::get('cookieconsent.cookie.duration'))
-                ->description(__('cookieConsent::cookies.defaults.consent'));
+                ->description(fn() => __('cookieConsent::cookies.defaults.consent'));
         });
     }
 
