@@ -1,3 +1,4 @@
+@php /** @var \Whitecube\LaravelCookieConsent\CookiesRegistrar $cookies */@endphp
 <aside id="cookies-policy" class="cookies cookies--no-js" data-text="{{ json_encode(__('cookieConsent::cookies.details')) }}">
     <div class="cookies__alert">
         <div class="cookies__container">
