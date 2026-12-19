@@ -105,17 +105,7 @@ This package will auto-register its service provider.
 First, publish the package's files:
 
 1. Publish the `CookiesServiceProvider` file: `php artisan vendor:publish --tag=laravel-cookie-consent-service-provider`
-2. Register the Service Provider in your application. For applications using Laravel 9 or 10, add the Service Provider to the `providers` array in `config/app.php`:
-    ```php
-    'providers' => ServiceProvider::defaultProviders()->merge([
-        // ...
-        App\Providers\RouteServiceProvider::class,
-        // IMPORTANT: add the following line AFTER "App\Providers\RouteServiceProvider::class,"
-        App\Providers\CookiesServiceProvider::class,
-    ])->toArray(),
-    ```
-
-    For applications running Laravel 11 and above, add the Service Provider to the array in `bootstrap/providers.php`:
+2. Register the Service Provider in your application. Add the Service Provider to the array in `bootstrap/providers.php`:
     ```php
     return [
         App\Providers\AppServiceProvider::class,

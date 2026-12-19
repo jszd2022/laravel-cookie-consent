@@ -1,5 +1,10 @@
+## What's Changed in 1.0.2
+* require Laravel 12.74 or 13
+
+**Full Changelog**: https://github.com/jszd2022/laravel-cookie-consent/compare/v1.0.1...v1.0.2
+
 ## What's Changed in 1.0.1
-* read cookie categories from request input
+* read cookie categories from request input by @jszd2022
 
 **Full Changelog**: https://github.com/jszd2022/laravel-cookie-consent/compare/v1.0.0...v1.0.1
 
