@@ -54,6 +54,16 @@ class Consent
     }
 
     /**
+     * Add an expired cookie to the consent response.
+     */
+    public function forgetCookie(string $name, ?string $path = null, ?string $domain = null): static
+    {
+        $this->cookies[] = CookieFacade::forget($name, $path, $domain);
+
+        return $this;
+    }
+
+    /**
      * Get all the defined cookies.
      */
     public function getCookies(): array

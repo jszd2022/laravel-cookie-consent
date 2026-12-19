@@ -6,6 +6,7 @@ class CookiesGroup
 {
     use Concerns\HasCookies;
     use Concerns\HasConsentCallback;
+    use Concerns\HasWithdrawalCallback;
 
     /**
      * The group's name.

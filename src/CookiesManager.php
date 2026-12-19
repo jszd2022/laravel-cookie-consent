@@ -140,6 +140,18 @@ class CookiesManager
     }
 
     /**
+     * Call all registered withdrawal callbacks and gather their cookies.
+     */
+    public function getWithdrawalResponse(): ConsentResponse
+    {
+        return array_reduce($this->registrar->getCategories(), function($response, $category) {
+            return array_reduce($category->getDefined(), function(ConsentResponse $response, Cookie|CookiesGroup $instance) {
+                return $response->handleWithdrawal($instance);
+            }, $response);
+        }, new ConsentResponse());
+    }
+
+    /**
      * Call all the consented cookie callbacks and gather their
      * scripts and/or cookies that should be returned along the
      * current request's response.
