@@ -4,6 +4,7 @@ namespace Whitecube\LaravelCookieConsent\Concerns;
 
 trait HasAttributes
 {
+    use EvaluatesClosures;
     /**
      * The displayable attributes.
      */
@@ -44,7 +45,7 @@ trait HasAttributes
     /**
      * Set a specific attribute's value.
      */
-    public function setAttribute(string $attribute, mixed $value): void
+    public function setAttribute(\Closure|string $attribute, mixed $value): void
     {
         $this->attributes[$attribute] = $value;
     }
@@ -54,6 +55,6 @@ trait HasAttributes
      */
     public function getAttribute(string $attribute): mixed
     {
-        return $this->attributes[$attribute] ?? null;
+        return $this->evaluate($this->attributes[$attribute] ?? null);
     }
 }

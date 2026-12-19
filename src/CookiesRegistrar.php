@@ -74,6 +74,7 @@ class CookiesRegistrar
 
     /**
      * Retrieve all defined cookies consent-categories.
+     * @return CookiesCategory[]
      */
     public function getCategories(): array
     {
