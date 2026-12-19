@@ -1,3 +1,8 @@
+## What's Changed in 1.1.1
+* lazily translate default cookie descriptions by @jszd2022
+
+**Full Changelog**: https://github.com/jszd2022/laravel-cookie-consent/compare/v1.1.0...v1.1.1
+
 ## What's Changed in 1.1.0
 * add policy link to cookie manager by @jszd2022
 * translate manage cookie consent action label by @jszd2022
