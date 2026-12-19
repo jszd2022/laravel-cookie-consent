@@ -13,6 +13,7 @@ Compared with the upstream version this fork is based on, it includes:
 - Hungarian and Romanian cookie consent translations.
 - Translated consent action labels, with category translations resolved when used so the active application locale is respected.
 - Closure evaluation for cookie attributes and consent callbacks, with Laravel dependency injection for category group callbacks.
+- Withdrawal callbacks that run when consent is reset, with helpers for expiring cookies.
 - A working, Vite-based asset build.
 - More precise cookie API PHPDoc and type hints for improved IDE and static-analysis support.
 
@@ -37,6 +38,47 @@ Cookies::optional()
 ```
 
 Consent callback dependencies such as `DarkmodeSettings` are resolved through Laravel's service container.
+
+### Using Blade directives
+
+Use `@hasConsentFor` to conditionally render content when the user has consented to a cookie or group. Blade's usual `@else` branch is also available, and `@unlesshasConsentFor` renders its content when consent has not been given:
+
+```blade
+@hasConsentFor('analytics')
+    Analytics are enabled.
+@else
+    Analytics are disabled.
+@endhasConsentFor
+
+@unlesshasConsentFor('analytics')
+    Ask the user for analytics consent.
+@endhasConsentFor
+```
+
+### Cookie withdrawal on reset
+
+Cookie definitions can register a withdrawal callback. The callback runs when the user triggers the existing reset action; cookies it expires are attached to the reset response, while the package's consent cookie is cleared and the consent notice is shown again. This is reset-time cleanup, not an immediate shutdown of scripts already running in the current page.
+
+For cookies that should simply be expired, use `withdrawCookies()`:
+
+```php
+Cookies::optional()
+    ->name('analytics')
+    ->duration(525600)
+    ->withdrawCookies(['_ga', '_gid'], path: '/', domain: '.example.com');
+```
+
+For custom cleanup, use `withdrawn()` and add expired cookies to the response with `Consent::forgetCookie()`:
+
+```php
+Cookies::optional()
+    ->name('custom')
+    ->withdrawn(function (Consent $consent) {
+        $consent->forgetCookie('vendor_cookie', path: '/', domain: '.example.com');
+    });
+```
+
+Set the path and domain to match those used when the integration created its cookies; a response can only expire cookies within the application's domain scope. Withdrawal callbacks should be safe to run whenever the reset action is used.
 
 ## Related project
 
@@ -532,13 +574,6 @@ This will automatically generate and insert the required cookie information, ens
 When defining your own views & styles, keep in mind that cookie notices are obstacles for the application's overall accessibility. Also, they should work even when JavaScript is not enabled, that's why this package mainly works using API routes and AJAX calls in order to enhance user experience.
 
 ---
-
-## Development roadmap
-
-We have a few ideas to further improve this package in the future. If you wish to add useful features, feel free to open a PR or an issue on this repository.
-
-- Add a `reset` callback on the Cookies definition instances in order to handle consent withdrawal ;
-- Add blade conditions for easier consent and feature availability checking.
 
 ## Contributing
 

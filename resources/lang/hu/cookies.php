@@ -8,6 +8,7 @@ return [
     'all' => 'Mindent elfogadok',
     'customize' => 'Testreszabás',
     'manage' => 'Cookie-k kezelése',
+    'cancel' => 'Mégse',
     'details' => [
         'more' => 'További részletek',
         'less' => 'Kevesebb részlet',

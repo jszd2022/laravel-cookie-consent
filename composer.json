@@ -54,7 +54,8 @@
     "scripts": {
         "post-autoload-dump": [
             "@php vendor/bin/testbench package:discover --ansi"
-        ]
+        ],
+        "test": "@php vendor/bin/pest"
     },
     "minimum-stability": "dev",
     "prefer-stable": true

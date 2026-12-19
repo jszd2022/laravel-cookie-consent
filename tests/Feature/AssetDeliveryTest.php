@@ -13,6 +13,7 @@ it('serves the built consent script with configured endpoints', function() {
         'accept.all' => route('cookieconsent.accept.all'),
         'accept.essentials' => route('cookieconsent.accept.essentials'),
         'accept.configuration' => route('cookieconsent.accept.configuration'),
+        'manage' => route('cookieconsent.manage'),
         'reset' => route('cookieconsent.reset'),
     ];
 
@@ -20,7 +21,7 @@ it('serves the built consent script with configured endpoints', function() {
         ->toContain(json_encode($config))
         ->not->toContain('__LARAVEL_COOKIE_CONSENT_CONFIG__');
 
-    foreach (['acceptAll', 'acceptEssentials', 'configure', 'reset'] as $method) {
+    foreach (['acceptAll', 'acceptEssentials', 'configure', 'manage', 'addManageModal', 'reset'] as $method) {
         expect($script)->toContain($method);
     }
 });

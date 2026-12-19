@@ -8,6 +8,7 @@ return [
     'all' => 'Acceptar totes',
     'customize' => 'Personalitzar',
     'manage' => 'Gestionar galetes',
+    'cancel' => 'Cancel·la',
     'details' => [
         'more' => 'Més detalls',
         'less' => 'Menys detalls',

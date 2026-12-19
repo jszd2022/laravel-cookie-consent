@@ -17,6 +17,10 @@ class ResetController
                 'notice' => $cookies->getNoticeMarkup(),
             ]);
 
+        foreach ($cookies->getWithdrawalResponse()->getResponseCookies() as $cookie) {
+            $response->withCookie($cookie);
+        }
+
         return $response->withoutCookie(
             cookie: config('cookieconsent.cookie.name'),
             domain: config('cookieconsent.cookie.domain'),

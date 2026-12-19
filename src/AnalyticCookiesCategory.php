@@ -37,7 +37,8 @@ class AnalyticCookiesCategory extends CookiesCategory
                     ->script(
                         '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'' . $id . '\', {\'anonymize_ip\':' . $anonymizeIp . '});</script>'
                     )
-                );
+                )
+                ->withdrawCookies(['_ga', '_ga_' . strtoupper($key), '_gid', '_gat']);
         });
 
         return $this;

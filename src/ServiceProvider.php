@@ -63,6 +63,10 @@ class ServiceProvider extends Provider
      */
     protected function registerBladeDirectives()
     {
+        Blade::if('hasConsentFor', function (string $key) {
+            return Facades\Cookies::hasConsentFor($key);
+        });
+
         Blade::directive('cookieconsentscripts', function (string $expression) {
             return '<?php echo ' . Facades\Cookies::class . '::renderScripts(' . $expression . '); ?>';
         });

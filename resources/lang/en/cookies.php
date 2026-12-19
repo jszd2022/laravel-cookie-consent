@@ -8,6 +8,7 @@ return [
     'all' => 'Accept all',
     'customize' => 'Customize',
     'manage' => 'Manage cookies',
+    'cancel' => 'Cancel',
     'details' => [
         'more' => 'More details',
         'less' => 'Less details',

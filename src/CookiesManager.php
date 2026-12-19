@@ -131,12 +131,48 @@ class CookiesManager
             $categories = array_map(fn($category) => $category->key(), $this->registrar->getCategories());
         }
 
+        $previousPreferences = $this->preferences;
         $this->preferences = $this->makeConsentSettings($categories);
 
         $response = $this->getConsentResponse();
+        if ($previousPreferences) {
+            $withdrawalResponse = $this->getWithdrawalResponseFor($previousPreferences, $this->preferences);
+            $response->attachCookies($withdrawalResponse->getResponseCookies());
+        }
         $response->attachCookie($this->makeConsentCookie());
 
         return $response;
+    }
+
+    /**
+     * Call all registered withdrawal callbacks and gather their cookies.
+     */
+    public function getWithdrawalResponse(): ConsentResponse
+    {
+        return array_reduce($this->registrar->getCategories(), function($response, $category) {
+            return array_reduce($category->getDefined(), function(ConsentResponse $response, Cookie|CookiesGroup $instance) {
+                return $response->handleWithdrawal($instance);
+            }, $response);
+        }, new ConsentResponse());
+    }
+
+    /**
+     * Call withdrawal callbacks for items whose consent changed from granted to denied.
+     */
+    protected function getWithdrawalResponseFor(array $previousPreferences, array $newPreferences): ConsentResponse
+    {
+        return array_reduce($this->registrar->getCategories(), function($response, $category) use ($previousPreferences, $newPreferences) {
+            return array_reduce($category->getDefined(), function(ConsentResponse $response, Cookie|CookiesGroup $instance) use ($previousPreferences, $newPreferences) {
+                $cookies = $instance instanceof CookiesGroup ? $instance->getCookies() : [$instance];
+
+                $wasConsented = $cookies && array_reduce($cookies, fn($consented, $cookie) => $consented && boolval($previousPreferences[$cookie->name] ?? false), true);
+                $isConsented = $cookies && array_reduce($cookies, fn($consented, $cookie) => $consented && boolval($newPreferences[$cookie->name] ?? false), true);
+
+                return $wasConsented && ! $isConsented
+                    ? $response->handleWithdrawal($instance)
+                    : $response;
+            }, $response);
+        }, new ConsentResponse());
     }
 
     /**
@@ -233,6 +269,30 @@ class CookiesManager
     }
 
     /**
+     * Output the consent management modal with the user's current preferences.
+     */
+    public function getManageMarkup(): string
+    {
+        $preferences = [];
+
+        foreach ($this->registrar->getCategories() as $category) {
+            $categoryCookies = $category->getCookies();
+            $preferences[$category->key()] = $category->key() === 'essentials'
+                || ($categoryCookies && $this->preferences && array_reduce($categoryCookies, fn($consented, $cookie) => $consented && boolval($this->preferences[$cookie->name] ?? false), true));
+        }
+
+        if($policy = config('cookieconsent.policy')) {
+            $policy = route($policy);
+        }
+
+        return view('cookie-consent::manage', [
+            'cookies' => $this->registrar,
+            'preferences' => $preferences,
+            'policy' => $policy,
+        ])->render();
+    }
+
+    /**
      * Output a single cookie consent action button.
      */
     public function renderButton(string $action, ?string $label = null, array $attributes = []): string
@@ -241,6 +301,7 @@ class CookiesManager
             'accept.all' => route('cookieconsent.accept.all'),
             'accept.essentials' => route('cookieconsent.accept.essentials'),
             'accept.configuration' => route('cookieconsent.accept.configuration'),
+            'manage' => route('cookieconsent.manage'),
             'reset' => route('cookieconsent.reset'),
             default => null,
         };
@@ -249,12 +310,12 @@ class CookiesManager
             'accept.all' => $this->translate('all'),
             'accept.essentials' => $this->translate('essentials'),
             'accept.configuration' => $this->translate('customize'),
-            'reset' => $this->translate('manage'),
+            'reset', 'manage' => $this->translate('manage'),
             default => $action,
         };
 
         if(! $url) {
-            throw new \InvalidArgumentException('Cookie consent action "' . $action . '" does not exist. Try one of these: "accept.all", "accept.essentials", "accept.configuration", "reset".');
+            throw new \InvalidArgumentException('Cookie consent action "' . $action . '" does not exist. Try one of these: "accept.all", "accept.essentials", "accept.configuration", "manage", "reset".');
         }
 
         $attributes = array_merge([
