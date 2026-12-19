@@ -52,6 +52,284 @@
         }
     }
 }
+
+#cookies-policy-manage {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    font: 16px/1.4 Arial, sans-serif;
+    color: #2C2E30;
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+
+    &.cookiesManage--show {
+        opacity: 1;
+    }
+
+    &.cookiesManage--closing {
+        opacity: 0;
+    }
+
+    .cookiesManage__backdrop {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: rgba(0, 0, 0, 0.55);
+        cursor: default;
+    }
+
+    .cookiesManage__dialog {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: min(760px, 100%);
+        max-height: min(720px, 90vh);
+        overflow: hidden;
+        transform: translateY(10px);
+        transition: transform 200ms ease-out;
+        background: #fff;
+        border: 1px solid #E7E8E9;
+        border-radius: 8px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        outline: none;
+    }
+
+    &.cookiesManage--show .cookiesManage__dialog {
+        transform: translateY(0);
+    }
+
+    .cookiesManage__header,
+    .cookiesManage__actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+    }
+
+    .cookiesManage__header {
+        border-bottom: 1px solid #E7E8E9;
+
+        h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            line-height: 1.3;
+        }
+    }
+
+    .cookiesManage__close {
+        border: 0;
+        padding: 0.2rem 0.5rem;
+        background: transparent;
+        color: #676767;
+        font-size: 1.75rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .cookiesManage__form {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+        flex-direction: column;
+    }
+
+    .cookiesManage__body {
+        display: grid;
+        grid-template-columns: minmax(160px, 1fr) 2fr;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .cookiesManage__tabs {
+        overflow-y: auto;
+        padding: 0.75rem;
+        border-right: 1px solid #E7E8E9;
+        background: #F7F7F8;
+    }
+
+    .cookiesManage__tab {
+        display: block;
+        width: 100%;
+        border: 0;
+        border-radius: 4px;
+        padding: 0.75rem;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+
+        &[aria-selected="true"] {
+            background: #fff;
+            color: #7959EF;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+    }
+
+    .cookiesManage__panels {
+        overflow-y: auto;
+        padding: 1.25rem;
+    }
+
+    .cookiesManage__panel[hidden] {
+        display: none;
+    }
+
+    .cookiesManage__category {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+
+        h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        p {
+            margin: 0;
+            color: #676767;
+            font-size: 0.9rem;
+        }
+    }
+
+    .cookiesManage__switch {
+        position: relative;
+        flex: 0 0 auto;
+        width: 2.5rem;
+        height: 1.4rem;
+        margin-top: 0.1rem;
+        cursor: pointer;
+
+        input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        span {
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            background: #E7E8E9;
+            transition: background 150ms ease-out;
+        }
+
+        span:after {
+            position: absolute;
+            top: 0.2rem;
+            left: 0.2rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: #fff;
+            content: '';
+            transition: transform 150ms ease-out;
+        }
+
+        input:checked + span {
+            background: #7959EF;
+        }
+
+        input:checked + span:after {
+            transform: translateX(1.1rem);
+        }
+
+        input:disabled + span {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        input:focus-visible + span {
+            outline: 2px solid #2C2E30;
+            outline-offset: 2px;
+        }
+    }
+
+    .cookiesManage__definitions {
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .cookiesManage__cookie {
+        padding: 0.85rem 0;
+        border-top: 1px solid #E7E8E9;
+
+        div {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            color: #676767;
+            font-size: 0.875rem;
+        }
+
+        p {
+            margin: 0.4rem 0 0;
+            color: #8A8E92;
+            font-size: 0.875rem;
+        }
+    }
+
+    .cookiesManage__actions {
+        justify-content: flex-end;
+        gap: 0.75rem;
+        border-top: 1px solid #E7E8E9;
+    }
+
+    .cookiesManage__cancel,
+    .cookiesManage__save {
+        border: 1px solid #7959EF;
+        border-radius: 4px;
+        padding: 0.7rem 1rem;
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .cookiesManage__cancel {
+        background: #fff;
+        color: #7959EF;
+    }
+
+    .cookiesManage__save {
+        background: #7959EF;
+        color: #fff;
+    }
+
+    @media (max-width: 600px) {
+        .cookiesManage__body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cookiesManage__tabs {
+            display: flex;
+            overflow-x: auto;
+            border-right: 0;
+            border-bottom: 1px solid #E7E8E9;
+        }
+
+        .cookiesManage__tab {
+            width: auto;
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
+
+        .cookiesManage__panels {
+            min-height: 12rem;
+        }
+    }
+}
 #cookies-policy {
     .cookies__expandable {
         display: block;

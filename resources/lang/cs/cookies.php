@@ -8,6 +8,7 @@ return [
     'all' => 'Přijmout vše',
     'customize' => 'Přizpůsobit',
     'manage' => 'Spravovat',
+    'cancel' => 'Zrušit',
     'details' => [
         'more' => 'Více informací',
         'less' => 'Méně informací',

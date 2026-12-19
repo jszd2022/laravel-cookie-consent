@@ -6,6 +6,7 @@ use Whitecube\LaravelCookieConsent\Http\Controllers\ScriptController;
 use Whitecube\LaravelCookieConsent\Http\Controllers\AcceptAllController;
 use Whitecube\LaravelCookieConsent\Http\Controllers\ConfigureController;
 use Whitecube\LaravelCookieConsent\Http\Controllers\AcceptEssentialsController;
+use Whitecube\LaravelCookieConsent\Http\Controllers\ManageController;
 
 Route::group([
     'as' => 'cookieconsent.',
@@ -24,6 +25,9 @@ Route::group([
 
     Route::post('configure', ConfigureController::class)
         ->name('accept.configuration');
+
+    Route::post('manage', ManageController::class)
+        ->name('manage');
 
     Route::post('reset', ResetController::class)
         ->name('reset');

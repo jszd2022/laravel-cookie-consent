@@ -9,6 +9,7 @@ return [
     'all' => 'Accetta tutti',
     'customize' => 'Personalizza',
     'manage' => 'Gestisci Cookie',
+    'cancel' => 'Annulla',
     'details' => [
         'more' => 'Più dettagli',
         'less' => 'Meno dettagli',

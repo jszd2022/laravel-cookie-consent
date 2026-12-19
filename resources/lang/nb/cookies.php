@@ -9,6 +9,7 @@ return [
     'all' => 'Godta alle',
     'customize' => 'Tilpass',
     'manage' => 'Administrer informasjonskapsler',
+    'cancel' => 'Avbryt',
     'details' => [
         'more' => 'Flere detaljer',
         'less' => 'Færre detaljer',
