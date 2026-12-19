@@ -1,5 +1,15 @@
+## What's Changed in 1.1.0
+* add policy link to cookie manager by @jszd2022
+* translate manage cookie consent action label by @jszd2022
+* add cookie consent management modal by @jszd2022
+* add composer test script by @jszd2022
+* support cookie withdrawal on consent reset by @jszd2022
+* add Blade consent condition directive by @jszd2022
+
+**Full Changelog**: https://github.com/jszd2022/laravel-cookie-consent/compare/v1.0.2...v1.1.0
+
 ## What's Changed in 1.0.2
-* require Laravel 12.74 or 13
+* require Laravel 12.74 or 13 by @jszd2022
 
 **Full Changelog**: https://github.com/jszd2022/laravel-cookie-consent/compare/v1.0.1...v1.0.2
 
