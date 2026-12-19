@@ -15,6 +15,7 @@ trait HasCookies
 
     /**
      * Return all the defined cookies as a flat array.
+     * @return Cookie[]
      */
     public function getCookies(): array
     {

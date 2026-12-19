@@ -8,6 +8,8 @@ use Whitecube\LaravelCookieConsent\Consent;
 
 trait HasConsentCallback
 {
+    use EvaluatesClosures;
+
     /**
      * The callback that should be called when consent is given.
      */
@@ -38,7 +40,7 @@ trait HasConsentCallback
     {
         $consent = new Consent($this);
 
-        App::call($this->callback, ['consent' => $consent]);
+        $this->evaluate($this->callback, ['consent' => $consent]);
 
         return $consent;
     }

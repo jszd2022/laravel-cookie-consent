@@ -3,7 +3,8 @@
 namespace Whitecube\LaravelCookieConsent;
 
 /**
- * @method description(mixed $value)
+ * @method Cookie description(\Closure|string $value)
+ * @property string|null $description
  */
 class Cookie
 {
