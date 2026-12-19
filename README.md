@@ -38,6 +38,22 @@ Cookies::optional()
 
 Consent callback dependencies such as `DarkmodeSettings` are resolved through Laravel's service container.
 
+### Using Blade directives
+
+Use `@hasConsentFor` to conditionally render content when the user has consented to a cookie or group. Blade's usual `@else` branch is also available, and `@unlesshasConsentFor` renders its content when consent has not been given:
+
+```blade
+@hasConsentFor('analytics')
+    Analytics are enabled.
+@else
+    Analytics are disabled.
+@endhasConsentFor
+
+@unlesshasConsentFor('analytics')
+    Ask the user for analytics consent.
+@endhasConsentFor
+```
+
 ## Related project
 
 For cookie consent without Laravel, see [Vanilla Cookie Consent](https://github.com/jszd2022/vanilla-cookie-consent), a related standalone project.
@@ -548,7 +564,6 @@ When defining your own views & styles, keep in mind that cookie notices are obst
 We have a few ideas to further improve this package in the future. If you wish to add useful features, feel free to open a PR or an issue on this repository.
 
 - Add a `reset` callback on the Cookies definition instances in order to handle consent withdrawal ;
-- Add blade conditions for easier consent and feature availability checking.
 
 ## Contributing
 
