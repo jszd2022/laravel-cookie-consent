@@ -15,7 +15,24 @@ Compared with the upstream version this fork is based on, it includes:
 - Closure evaluation for cookie attributes and consent callbacks, with Laravel dependency injection for category group callbacks.
 - Withdrawal callbacks that run when consent is reset, with helpers for expiring cookies.
 - A working, Vite-based asset build.
+- An accessible cookie manager modal that lets visitors review and update their preferences after the initial consent prompt.
 - More precise cookie API PHPDoc and type hints for improved IDE and static-analysis support.
+
+### *Cookie manager modal*
+
+Visitors can reopen the cookie manager to review cookie categories and change their preferences at any time.
+Add a button wherever visitors should be able to open it, for example in your layout or footer:
+
+```blade
+@cookieconsentbutton(action: 'manage', label: 'Manage cookies')
+```
+
+Make sure `@cookieconsentscripts` is included in your layout, as shown in the usage instructions above. The `manage` action opens the preference modal without resetting the visitor's current consent; `reset` remains available to clear consent and show the initial prompt again.
+When visitors withdraw consent through the manager, the same cookie [withdrawal logic](#cookie-withdrawal-on-reset) used by the reset action applies.
+
+![Laravel Cookie Consent modal](https://raw.githubusercontent.com/jszd2022/laravel-cookie-consent/main/cookie-manager-modal.png)
+
+### Closures
 
 For example, `setAttributes()` can define multiple attributes with closures. These values are evaluated when accessed, so translations use the active application locale:
 
