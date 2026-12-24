@@ -18,7 +18,7 @@ Compared with the upstream version this fork is based on, it includes:
 - An accessible cookie manager modal that lets visitors review and update their preferences after the initial consent prompt.
 - More precise cookie API PHPDoc and type hints for improved IDE and static-analysis support.
 
-### *Cookie manager modal*
+### Cookie manager modal
 
 Visitors can reopen the cookie manager to review cookie categories and change their preferences at any time.
 Add a button wherever visitors should be able to open it, for example in your layout or footer:
